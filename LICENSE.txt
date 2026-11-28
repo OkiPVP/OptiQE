@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Herman Heffner and Kurt Taretto
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+
+This licence covers the OptiQE source code. Two other things travel with it and
+are covered separately.
+
+THIRD PARTY COMPONENTS
+
+The distributed executable bundles third party libraries, each under its own
+licence. See THIRD_PARTY_LICENSES.md for the list and for where to obtain the
+source of each. The one with conditions worth reading is Qt, through the PySide6
+binding, which is LGPL v3.
+
+THE OPTICAL CONSTANT WORKBOOK
+
+The bundled workbook nk_data.xlsx is data, not code, and the MIT grant above
+does not extend to it. Every column records where it came from, and the terms
+differ by column: some are public domain, some are digitised from published
+figures, and some are not redistributable at all. The Sources dialog inside the
+application shows the provenance of each. Check the terms of a column before
+redistributing it.

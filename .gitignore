@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.spec.bak
+*.bak
+tests/.last_*.log
+selftest_report.txt
+# user files written next to the executable
+nk_data.xlsx
+*.oqe

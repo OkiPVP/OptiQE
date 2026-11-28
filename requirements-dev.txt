@@ -1,0 +1,4 @@
+-r requirements.txt
+pyinstaller    # 6.21.0, builds the standalone executable (build_v5.spec)
+tmm            # 0.2.0, S. J. Byrnes' transfer matrix package, used only by tests/validate_reference.py
+mpmath         # high-precision references in some validation scripts

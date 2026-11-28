@@ -1,0 +1,26 @@
+{
+  "title": "OptiQE: optical modeling and charge collection analysis of thin film solar cells",
+  "upload_type": "software",
+  "version": "0.9",
+  "publication_date": "2026-11-28",
+  "creators": [
+    {"name": "Heffner, Herman", "affiliation": "Leibniz Institute for Solid State and Materials Research Dresden (IFW Dresden)", "orcid": "0000-0002-8781-7173"},
+    {"name": "Taretto, Kurt", "affiliation": "PROBIEN (CONICET-UNCo), Universidad Nacional del Comahue"}
+  ],
+  "description": "<p>OptiQE is a desktop application that separates optical from electronic losses in thin film solar cells. It models the layer stack with the transfer matrix method, fits layer thicknesses to measured reflectance or transmittance, corrects the internal quantum efficiency for parasitic absorption, and extracts the charge collection efficiency at the illuminated face with its statistical and window (systematic) uncertainties, following Taretto et al., Adv. Energy Mater. 15 (2025) e04734. A consistency panel tests the optical model against the measurement, and a bundled library of 685 optical constant datasets records the source and two quality grades of each.</p><p>This archive holds the source code (OptiQE-0.9-source.zip), the standalone Windows executable (OptiQE-0.9.exe), macOS apps for Apple silicon and Intel (OptiQE-0.9-macos-arm64.zip, OptiQE-0.9-macos-x86_64.zip), a Linux build (OptiQE-0.9-linux-x86_64.tar.gz), the optical constant workbook, the manuals and the changelog. SHA-256 sums are in SHA256SUMS.txt.</p>",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "transfer matrix method",
+    "thin film solar cells",
+    "perovskite solar cells",
+    "internal quantum efficiency",
+    "charge collection efficiency",
+    "optical constants",
+    "Kramers-Kronig"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.1002/aenm.202504734", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ],
+  "language": "eng"
+}

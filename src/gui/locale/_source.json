@@ -1,0 +1,1610 @@
+{
+ "_comment": "English source strings, harvested from the built interface by tools/extract_strings.py. Do not edit by hand.",
+ "strings": {
+  "(none)": [
+   "label"
+  ],
+  "0 to 1": [
+   "combo"
+  ],
+  "2D heatmap": [
+   "button"
+  ],
+  "3D surface": [
+   "button"
+  ],
+  "685 materials": [
+   "label"
+  ],
+  "<b>Fundación Williams</b>": [
+   "label"
+  ],
+  "<b>IFW Dresden</b>": [
+   "label"
+  ],
+  "<b>REC² Cluster of Excellence</b>": [
+   "label"
+  ],
+  "<b>Universidad Nacional del Comahue, PROBIEN CONICET institute</b>": [
+   "label"
+  ],
+  "<b>front surface only</b>: the model counts the light reflected by the film and by the film/substrate interface, and not the light that crosses the substrate and comes back off its rear face. The substrate is treated as if it went on forever.<br><br><b>total</b>: the rear face is included, which adds roughly 4% of the light that reached it, incoherently.<br><br>An integrating sphere collects everything that leaves the front of the sample, so total is the physically complete description and is what most instruments measure. Front surface only is nonetheless the better fit on many real samples, and when it is, that is information about the measurement rather than about the film: the rear reflection was lost. It is lost when the back face is frosted, taped, index-matched or resting on a dark mount, when the sample is tilted enough for the rear beam to miss the port, and when the instrument's own baseline already removed it.<br><br>Checkable against the data: a total reflectance cannot fall below the bare substrate's own reflectance, about 8% for glass, so a curve that dips under that came from a front-surface measurement whatever the instrument called it.": [
+   "tip"
+  ],
+  "<h2>OptiQE</h2>": [
+   "label"
+  ],
+  "<p style='color:#A9ADB4'><b>Data integrity:</b> Running from source, where the data files are working copies. Integrity verification applies to built executables.</p>": [
+   "label"
+  ],
+  "<p><b>Dr. Dr.-Ing. Herman Heffner</b><br>Leibniz Institute for Solid State and Materials Research (IFW Dresden)<br>Technical University of Dresden (TU Dresden)</p><p><b>Prof. Dr. Kurt Taretto</b><br>Universidad Nacional del Comahue<br>Instituto de Investigaci&oacute;n y Desarrollo en Ingenier&iacute;a de Procesos, Biotecnolog&iacute;a y Energ&iacute;as Alternativas (PROBIEN-CONICET)</p><p>Developed with Claude Code (Anthropic).</p>": [
+   "label"
+  ],
+  "<p><b>© 2026 Herman Heffner and Kurt Taretto. All rights reserved.</b></p><p>Free software under the MIT license. You may use it, study it, change it, and build on it, including in commercial work, as long as the copyright notice travels with it.</p><p>The interface is built on Qt through PySide6, used under the LGPL v3; the full source of this application is published, so Qt can be replaced. See THIRD_PARTY_LICENSES.md.</p><p>Results obtained with it may be published without restriction. Please cite the paper above.</p><p>Provided without warranty of any kind. It is a research instrument, and the physical model rests on assumptions the Consistency tab exists to expose. Verify before publishing.</p><p>See LICENSE.txt beside the executable for the full terms. The bundled optical constant workbook is covered separately: each column's own terms are recorded in the Sources dialog.</p>": [
+   "label"
+  ],
+  "<p>Funding by the DFG via the ‘Responsible Electronics in the Climate Change Era – REC²’ Cluster of Excellence (EXC 3035, Project-ID 533607596) is gratefully acknowledged. This project was supported by the Williams Foundation through the Argentinian fellowship 2026.</p>": [
+   "label"
+  ],
+  "<p>The collection analysis, and the analytical f<sub>C</sub>(x) models behind the Collection Model tab, implement the method published in:</p><p style='margin-left:12px'>Taretto, K.; Heffner, H.; Bautista-Quijano, J. R.; C&oacute;rdoba, M.; Olgu&iacute;n, E.; Bou, A.; Du, Y.; Rivkin, B.; Vaynzof, Y. Simple Detection of Imperfect Charge Extraction at Contacts &ndash; Application to Perovskite Solar Cells. <i>Adv. Energy Mater.</i> <b>2025</b>, <i>15</i> (48), e04734. <a href='https://doi.org/10.1002/aenm.202504734'>https://doi.org/10.1002/aenm.202504734</a></p><p>Cite that paper for f<sub>C</sub>(0), f<sub>C</sub>&#x27;(0), the Urbach extraction and the f<sub>C</sub>(x) models. The transfer matrix implementation and the T<sub>f</sub> correction are this tool's own and need no separate citation.</p>": [
+   "label"
+  ],
+  "<qt><b>Interband terms</b> &ndash; Tauc-Lorentz oscillators, one per absorption feature. Absorption is exactly zero below each term&#x27;s own gap energy. Start with one; add a second only if the residuals show structure the first cannot follow.<br><br><b>Free-carrier (Drude) term</b> &ndash; absorption by electrons already in the conduction band. Makes k rise and n fall toward the infrared. Tick it for a transparent conductor; leave it off for a dielectric or an organic layer.<br><br><b>Film thickness</b> &ndash; fit it if you have not measured it. If you have, fix it: fitting a quantity you already know is the first thing a referee asks about.<br><br><b>Gaussian thickness spread</b> &ndash; set, never fitted. The thickness above then means the average across the spot. Capped at 20% of it.<br><br><b>Reflectance calibration factor</b> &ndash; a diagnostic. Near 1.00 means your reflectance scale is sound; far from it means re-measure, not keep the number.<br><br><b>Uncertainty draws</b> &ndash; the error band on n and k, from the fit&#x27;s own covariance. It is the fit&#x27;s uncertainty, not the measurement&#x27;s, so read it beside the residual plot.<br><br><b>The result is Kramers-Kronig consistent by construction</b>, which is the reason for fitting a model rather than inverting R and T at each wavelength. Every term here is causal, so n and k come from a dielectric function that satisfies the relation in closed form. The one part a fit cannot pin down is &epsilon;<sub>&infin;</sub>, the constant standing in for absorption above the measured window &ndash; and that is the same term a Kramers-Kronig test over a finite window cannot determine either.</qt>": [
+   "tip"
+  ],
+  "<qt>A<sub>par</sub>/A<sub>act</sub> is the light absorbed outside the absorber divided by the light absorbed in it, from the optical model. Where it exceeds this value the wavelengths are shaded red on the two strong-absorption panels.<br><br>The same value limits the automatic strong-absorption window: points above it are left out of the fit against α⁻¹ and ⟨x⟩. There the IQE is a measured EQE divided by an absorptance that the optical model had to apportion between the layers. The default is 10%. Unticked, nothing is shaded and every point may enter the window. A change takes effect at the next Run analysis.</qt>": [
+   "tip"
+  ],
+  "<qt>Both divide the measured EQE by an absorptance the optical model computed; they differ in which one.<br><br><b>Active layer</b> divides by the absorber&#x27;s own absorptance, so the parasitic layers are removed from the measurement before the transport model sees it. This is the level the f<sub>C</sub>(x) models are written at.<br><br><b>Whole device</b> divides by everything the stack absorbed. It is the IQE usually quoted, and it charges the absorber with the parasitic losses, so a fitted collection efficiency comes out lower by roughly the parasitic fraction.<br><br><b>Front stack</b> divides by (1 - R - T) times T<sub>f</sub>, the share of the non-reflected light that crosses the front layers. It removes the front layers&#x27; losses for one pass and leaves those of the layers behind the absorber in.</qt>": [
+   "tip"
+  ],
+  "<qt>Each analysis searches for its own fit window. This is the default. Untick to type the bounds of each window in this box. The typed values are kept when the box is ticked again, so the two can be compared.</qt>": [
+   "tip"
+  ],
+  "<qt>Each measured point is weighted by its own error, σ = √((p·X/100)² + a²), so the fits minimize χ² instead of a plain sum of squares and report χ² per degree of freedom, which is about 1 when the model fits within these errors.<br><br>R and T weight the thickness fit. The IQE fit on the Collection model tab is weighted by the propagated IQE error, σ<sub>IQE</sub>² = (σ<sub>EQE</sub>/D)² + (IQE σ<sub>D</sub>/D)², σ<sub>D</sub>² = σ<sub>R</sub>² + σ<sub>T</sub>², the three treated as independent.<br><br>A fit that uses R and T weights only when both have an error, since weighted and unweighted residuals cannot be added. Leave everything at zero for the unweighted fit.</qt>": [
+   "tip"
+  ],
+  "<qt>For each device: fit the ticked layer thickness(es) to the device&#x27;s own measurement, form the IQE, and fit f<sub>C</sub>(0), the weak-absorption slope and the Urbach tail. Needs at least one EQE file. The results appear below the optical model.</qt>": [
+   "tip"
+  ],
+  "<qt>Go back to taking R and T from the settings below rather than from files attached to individual devices.</qt>": [
+   "tip"
+  ],
+  "<qt>Instrument .log files are read directly. Any other delimited file opens a column picker, so a two-column .dat, a .csv with a photon energy axis, or an EQE in percent can be used just as well.</qt>": [
+   "tip"
+  ],
+  "<qt>Longest wavelength of the analysis grid. Left as it is, it follows the range set on the Stack definition tab.</qt>": [
+   "tip"
+  ],
+  "<qt>Measurement error of A, used to weight the fit: σ = √((p·A/100)² + a²).<br><br><b>%</b> is relative, a fraction of the reading. <b>pp</b> is an absolute floor in percentage points, so 0.5 pp means ±0.005 on a reading of 0 to 1. Set the floor: without it a reading near zero is treated as exact and dominates the fit.<br><br>Both at zero leaves A unweighted, which is the fit as it was before errors could be entered.</qt>": [
+   "tip"
+  ],
+  "<qt>Measurement error of EQE, used to weight the fit: σ = √((p·EQE/100)² + a²).<br><br><b>%</b> is relative, a fraction of the reading. <b>pp</b> is an absolute floor in percentage points, so 0.5 pp means ±0.005 on a reading of 0 to 1. Set the floor: without it a reading near zero is treated as exact and dominates the fit.<br><br>Both at zero leaves EQE unweighted, which is the fit as it was before errors could be entered.</qt>": [
+   "tip"
+  ],
+  "<qt>Measurement error of R, used to weight the fit: σ = √((p·R/100)² + a²).<br><br><b>%</b> is relative, a fraction of the reading. <b>pp</b> is an absolute floor in percentage points, so 0.5 pp means ±0.005 on a reading of 0 to 1. Set the floor: without it a reading near zero is treated as exact and dominates the fit.<br><br>Both at zero leaves R unweighted, which is the fit as it was before errors could be entered.</qt>": [
+   "tip"
+  ],
+  "<qt>Measurement error of T, used to weight the fit: σ = √((p·T/100)² + a²).<br><br><b>%</b> is relative, a fraction of the reading. <b>pp</b> is an absolute floor in percentage points, so 0.5 pp means ±0.005 on a reading of 0 to 1. Set the floor: without it a reading near zero is treated as exact and dominates the fit.<br><br>Both at zero leaves T unweighted, which is the fit as it was before errors could be entered.</qt>": [
+   "tip"
+  ],
+  "<qt>Off for this absorber: its tabulated k does not fall through the absorption edge inside its own wavelength range, so it has no Tauc gap to shift onto E<sub>g,PV</sub>. Choose another dataset for the absorber on the Stack definition tab.</qt>": [
+   "tip"
+  ],
+  "<qt>Off: T<sub>f</sub> is computed for a perfectly smooth stack. Turn this on if the known layer thicknesses do not reproduce the measured reflectance.</qt>": [
+   "tip"
+  ],
+  "<qt>One interface at a time. The scattering correction is derived for a single rough boundary, so the model has no way to represent two, and the stack table enforces the same limit.<br><br>These three fields start from whatever the Stack definition tab declares. Changing them here changes what the fit is run with. They are written back to the stack only if the fitted thicknesses are, so with the auto-apply box below unticked the stack is left exactly as it was and nothing set here escapes this dialog.</qt>": [
+   "tip"
+  ],
+  "<qt>One layer at a time, Gaussian, truncated at three standard deviations. Averaging over it damps the interference fringes, which is what a rough or non-uniform film does to a measured spectrum, so a fit run without a spread the film really has pushes the error into the thickness instead.<br><br>Held fixed through the fit, exactly as the roughness is.</qt>": [
+   "tip"
+  ],
+  "<qt>Over a 325 to 1000 nm window the unanchored transform omits every absorption feature outside it, which is most of the integral, so it returns values near n = 1.<br><br>Anchoring to one independently known index removes that constant offset and leaves the dispersion, which is the part a finite measurement determines.<br><br>Pick a transparent wavelength, where k is small and n is best known.</qt>": [
+   "tip"
+  ],
+  "<qt>Photon energy range for the Urbach fit, in eV, the axis of the Urbach panel. It has to lie below the absorption edge; above it ln(IQE) falls with photon energy and the analysis reports that instead of an Urbach energy.</qt>": [
+   "tip"
+  ],
+  "<qt>Pick a layer, its thickness range and a set of n,k datasets; each is put in the layer and its thickness fitted to the loaded devices, and the sets are ranked by how well the model then matches the measured reflectance or transmittance. The best can be written into the Stack tab from there.</qt>": [
+   "tip"
+  ],
+  "<qt>Range of the absorption coefficient for the weak-absorption fit. Both lines are fitted over it: 1 - R - T against α, whose slope gives f<sub>path</sub> and whose intercept is A<sub>par</sub>, and the EQE against α through the origin, whose slope over the first gives ⟨f<sub>C</sub>⟩. Its automatic ceiling is where α·d reaches 0.3.</qt>": [
+   "tip"
+  ],
+  "<qt>Range of α⁻¹ for the strong-absorption fit, whose intercept is f<sub>C</sub>(0). The automatic search runs up to half the absorber thickness, over the points where A<sub>par</sub>/A<sub>act</sub> is below the limit set beside the plots.</qt>": [
+   "tip"
+  ],
+  "<qt>Re-run the whole chain over perturbed optical constants and report the spread of f<sub>C</sub>(0) and f<sub>C</sub>&#x27;(0). α comes from a tabulated k, so the x axis of the strong-absorption fit carries the error of that table.</qt>": [
+   "tip"
+  ],
+  "<qt>Semi-infinite. The first and last layers are the media the stack sits between, and a medium has no far side. Choose a material from the Ambient, glass and substrates shelf to make this a thick slab with a thickness in millimeters.</qt>": [
+   "tip"
+  ],
+  "<qt>Shift the absorber&#x27;s wavelength axis so its Tauc gap lands on the measured E<sub>g,PV</sub>, register the result as a new material, and point the stack at it.</qt>": [
+   "tip"
+  ],
+  "<qt>Shortest wavelength of the analysis grid. Left as it is, it follows the range set on the Stack definition tab.</qt>": [
+   "tip"
+  ],
+  "<qt>Show the models written in interface velocities and diffusion coefficients (minority-carrier diffusion, uniform field, the three ambipolar forms, the pn structure). The canonical forms describe the same ambipolar f<sub>C</sub>(x) with three numbers, two of which the IQE tab measures.</qt>": [
+   "tip"
+  ],
+  "<qt>Sweep σ and show what it does to the reflectance match, the fitted thickness, T<sub>f</sub> and f<sub>C</sub>(0), instead of handing it to an optimizer that would hide the degeneracy.</qt>": [
+   "tip"
+  ],
+  "<qt>T<sub>f</sub> depends only on the layers in front of the absorber. Fitting the absorber alone gives a per-device thickness but one T<sub>f</sub> for the whole set, which is physically what T<sub>f</sub> is for devices sharing a substrate.</qt>": [
+   "tip"
+  ],
+  "<qt>The coherence length of the light the spectrophotometer measures with. Each wavelength it reports is really a band, set by its slit, and a band of width &Delta;&lambda; has a coherence length L<sub>c</sub> = &lambda;&sup2; / &Delta;&lambda;: a 2 nm band at 550 nm is about 150 &micro;m.<br><br>Set, R and T are averaged over that band at every wavelength, which is what partially coherent light does to the film&#x27;s fringes. They fade once the film&#x27;s round trip 2nd is a fair fraction of L<sub>c</sub>, so for a film under a micrometer it changes nothing, and for one of tens of micrometers it decides whether the model has fringes at all. Where the band holds about ten fringes the film is solved as fully incoherent, which is that limit exactly.<br><br><b>Set, not fitted.</b> It is a property of the instrument; read the bandwidth off its settings.</qt>": [
+   "tip"
+  ],
+  "<qt>The same fit against the mean generation depth ⟨x⟩. ⟨x⟩ is the variable the expansion is linear in; α⁻¹ is its approximation for a semi-infinite absorber.</qt>": [
+   "tip"
+  ],
+  "<qt>The thickness of a real film varies under the beam. Where it varies, the interference fringes in the measurement are shallower than any single-thickness model can make them, and a fit without a spread has to flatten its own fringes some other way: by lowering n, or by landing on the wrong thickness.<br><br><b>Set by hand.</b> The spread and the oscillator widths broaden the same features, so letting the fit choose both invites it to report a film non-uniformity as an electronic linewidth. Put in what you know about the sample.<br><br><b>The thickness above becomes the mean</b> of the distribution rather than the thickness itself. Capped at 20% of it, because beyond that a Gaussian starts reaching negative thickness and stops describing a film.</qt>": [
+   "tip"
+  ],
+  "<qt>Tick when the thinner layer at the rough interface follows the surface under it, as a self-assembled monolayer (MeO-2PACz) does on rough ITO. Leave unticked for a layer that levels it, as PTAA does: its top is close to flat, so it must be thicker than the roughness and σ is capped at its thickness.<br><br>The optical model has one rough interface. Every other interface is flat and each layer keeps its thickness, so the roughness is not carried to the layers above. This tick changes the largest σ that can be entered, not the scattering calculation.</qt>": [
+   "tip"
+  ],
+  "<qt>Use a reflectance measured in a separate file for the selected device(s), instead of a column of its EQE file.</qt>": [
+   "tip"
+  ],
+  "<qt>Which column of an instrument .log carries the reflectance. Switched off until such a file is loaded.</qt>": [
+   "tip"
+  ],
+  "<qt>Which quantity your instrument collects. With a smooth stack the two are identical and this changes nothing. As soon as a rough interface scatters light they differ: the model&#x27;s total includes the diffuse part and a detector at the mirror angle does not, so fitting one against the other biases the roughness and every thickness that trades against it. A specular measurement also cannot supply the total the IQE denominator needs, so the modeled diffuse part is added back to it and the analysis says so in its notes.</qt>": [
+   "tip"
+  ],
+  "<qt>Which quantity your instrument collects. With a smooth stack the two are identical and this changes nothing. As soon as a rough interface scatters light they differ: the model&#x27;s total includes the diffuse part and a detector at the mirror angle does not, so fitting one against the other biases the roughness and every thickness that trades against it.<br><br>The ± fields beside each import are that spectrum&#x27;s measurement error, σ = √((p·X/100)² + a²). With both R and T errors set (or only the one you fit), each residual is divided by its σ, the fit minimizes χ², and the result reports χ² per degree of freedom. All zero is the unweighted fit.</qt>": [
+   "tip"
+  ],
+  "<qt>With several devices loaded, each analysis fits every device over one window, so f<sub>C</sub>(0), the collection length and the Urbach energy of two devices are compared on the same part of the spectrum. Of the windows the devices find for themselves, the one that fits all of them best is used, scored by the scatter of each device in it against the scatter in its own window. Tick to fit each device in its own window. A window typed by hand applies to every device. Available only with Auto ranges ticked.</qt>": [
+   "tip"
+  ],
+  "A reflectance is periodic in thickness, so the fit has one minimum per fringe order and a plain descent returns whichever one it started in.<br><br>Ticked, the bracket is searched first, so the answer does not depend on the starting thickness, and the other orders are reported with how much worse they fit. Adds a second or two.<br><br>Unticked, the default, the fit descends from the thickness in the box, which is what every version before 5.3.1 did. Leave it clear when the thickness you typed is already close; tick it when it is a guess.": [
+   "tip"
+  ],
+  "A transparent conductor is a dielectric in the visible and a metal in the infrared. Four columns in this library cross from one to the other inside their own measured window, and past that crossover the transform is asked to produce n from absorption that lies decades further into the infrared, outside any window the data covers. Grading through it measures the window rather than the data: one indium tin oxide scores 0.3% over 325 to 1000 nm and 12.2% over its full range, on identical numbers.\n\nOn, which is the default, each is graded over the part below its crossover and the verdict says where it stopped, as \"Inconsistent (1.66%, graded to 1260 nm)\". Read its number as an upper bound rather than a best estimate: the transform is already being stretched as the window approaches the crossover, so the material is at least that self-consistent.\n\nOff, those four are refused a grade and say why. That is the rule the companion paper's earlier drafts state, and it is here for anyone reproducing them.": [
+   "tip"
+  ],
+  "AM0": [
+   "combo"
+  ],
+  "AM1.5G": [
+   "combo"
+  ],
+  "A_par": [
+   "header"
+  ],
+  "A_par (low α)": [
+   "header"
+  ],
+  "About": [
+   "tab"
+  ],
+  "Above 7.1 nm the scalar correction is outside its range (the facets get too steep for the tangent-plane treatment at this correlation length): a larger σ still fits, but read it as an effective roughness.": [
+   "label"
+  ],
+  "Acknowledgment": [
+   "group"
+  ],
+  "Active": [
+   "header"
+  ],
+  "Active layer  IQE = EQE / (1 - R - T - parasitic)": [
+   "combo"
+  ],
+  "Active layer: EQE / (1 - R - T - A_par)": [
+   "combo",
+   "tip"
+  ],
+  "Active layer: EQE / [(1 - R - T) Tf]": [
+   "combo"
+  ],
+  "Add EQE files to list them here. A .log carries its own reflectance; any other delimited file opens a column picker.": [
+   "label"
+  ],
+  "Add EQE files...": [
+   "button"
+  ],
+  "Add a new layer at the end of the stack.": [
+   "tip"
+  ],
+  "Add layer": [
+   "button"
+  ],
+  "Add one or more EQE files, then click Run analysis.": [
+   "label"
+  ],
+  "Add to stack materials...": [
+   "button"
+  ],
+  "Advanced": [
+   "button"
+  ],
+  "Advanced mode: every tab and control, including the collection models, the consistency checks, the thickness fit to R and T, the n,k tools, roughness, measurement errors and hand-set fit windows.": [
+   "tip"
+  ],
+  "After computing": [
+   "group"
+  ],
+  "Ag, ITO, MAPbI3": [
+   "placeholder"
+  ],
+  "Align n,k to the bandgap...": [
+   "button"
+  ],
+  "All three themes use the same colorblind safe five colors. What the Colorblind theme adds is a second channel: every curve carries its own dash pattern and marker, so two series are told apart by shape as well as by hue, which also survives a black and white printout. The neutrals are stronger in it too.": [
+   "tip"
+  ],
+  "Ambipolar diffusion: fC(0) and fC'(0)": [
+   "combo"
+  ],
+  "Ambipolar diffusion: fC(0) and ⟨fC⟩": [
+   "combo"
+  ],
+  "Analyze SEM x-section": [
+   "button"
+  ],
+  "Anchor (singly-subtractive form, k → n only)": [
+   "label"
+  ],
+  "Anchor the transform to a known n": [
+   "button"
+  ],
+  "Anchor wavelength (nm):": [
+   "label"
+  ],
+  "Apply fitted d to stack": [
+   "button"
+  ],
+  "At most 20% of the film thickness, so 26 nm here.": [
+   "tip"
+  ],
+  "At most 20% of the layer's own thickness, so 0.1 nm here.": [
+   "tip"
+  ],
+  "Attach R to selected...": [
+   "button"
+  ],
+  "Attach T to selected...": [
+   "button"
+  ],
+  "Attach a measured transmittance file to the device(s) selected in the list.": [
+   "tip"
+  ],
+  "Authors": [
+   "group"
+  ],
+  "Auto range": [
+   "button"
+  ],
+  "Auto range (y axis)": [
+   "button"
+  ],
+  "Auto ranges": [
+   "button"
+  ],
+  "Auto-apply fitted thickness(es) to the stack and recompute": [
+   "button"
+  ],
+  "Average the solve over a Gaussian spread of this layer's thickness. The d column becomes the mean.": [
+   "tip"
+  ],
+  "Back": [
+   "button"
+  ],
+  "Back to previous view": [
+   "tip"
+  ],
+  "Back to the full view.": [
+   "tip"
+  ],
+  "Band (nm)": [
+   "header"
+  ],
+  "Bandgap": [
+   "group"
+  ],
+  "Basic": [
+   "button"
+  ],
+  "Basic mode: the tabs and controls a first analysis needs, with the documented defaults for everything else. Optical stack, Solar operation, IQE analysis and Help.": [
+   "tip"
+  ],
+  "Before publishing a number from this tool": [
+   "group"
+  ],
+  "Calculate n and k from measured R and T spectra, or n from absorption coefficient or k alone. Add result to database.": [
+   "tip"
+  ],
+  "Calculate spectra": [
+   "group"
+  ],
+  "Cell structure:": [
+   "label"
+  ],
+  "Changelog": [
+   "tab"
+  ],
+  "Check": [
+   "header"
+  ],
+  "Choose which analyzed spectra of each device to save, and save them.": [
+   "tip"
+  ],
+  "Cite the sources of every material a published result depends on.": [
+   "label"
+  ],
+  "Citing this work": [
+   "group"
+  ],
+  "Clear": [
+   "button"
+  ],
+  "Clear every input and start a fresh session. You are asked to save the current one first.  (Ctrl+N)": [
+   "tip"
+  ],
+  "Clear ticks": [
+   "button"
+  ],
+  "Click Run all checks to grade this stack and its measurements against twenty-seven tests.": [
+   "label"
+  ],
+  "Close": [
+   "button"
+  ],
+  "Coherence length": [
+   "button"
+  ],
+  "Collection model:": [
+   "label"
+  ],
+  "Colorblind": [
+   "combo"
+  ],
+  "Compare against": [
+   "label"
+  ],
+  "Compute Kramers-Kronig": [
+   "button"
+  ],
+  "Compute R / T / A": [
+   "button"
+  ],
+  "Compute the maximum photocurrent of the active layer over the thickness range(s) set here, and mark the maximum.": [
+   "tip"
+  ],
+  "Compute the stack on the Stack definition tab, then fit it here. The fit works on the stack as it was last computed.": [
+   "label"
+  ],
+  "Configure subplots": [
+   "tip"
+  ],
+  "Conformal layer": [
+   "button"
+  ],
+  "Conformal layer at the rough interface": [
+   "button"
+  ],
+  "Consistency": [
+   "tab"
+  ],
+  "Copies the block above to the clipboard. Paste it into a message when asking about a result, so the answer starts from the actual build and data rather than from memory.": [
+   "tip"
+  ],
+  "Copy": [
+   "button"
+  ],
+  "Copy as BibTeX": [
+   "button"
+  ],
+  "Copy references": [
+   "button"
+  ],
+  "Copy stack": [
+   "button"
+  ],
+  "Copy the citation": [
+   "button"
+  ],
+  "Copy the consistency report to the clipboard.": [
+   "tip"
+  ],
+  "Copy the distinct references of the ticked materials, one per line, deduplicated by DOI. Paste straight into a reference list.": [
+   "tip"
+  ],
+  "Copy the extracted n and k to the clipboard, tab separated.": [
+   "tip"
+  ],
+  "Copy the model and the measurement as columns: fC(x) first, then the IQE it produces, and after a fit the measured EQE, R and both measured IQEs beside the fitted one.": [
+   "tip"
+  ],
+  "Copy the stack to the clipboard as a tab separated table: layer number, material, thickness, which layer is active, the data verdict, and the roughness of any rough interface. Paste straight into a spreadsheet or a manuscript.": [
+   "tip"
+  ],
+  "Copy the summary table to the clipboard, tab separated, one row per device.": [
+   "tip"
+  ],
+  "Copy the sweep grid to the clipboard, tab separated, with the second axis across the top row.": [
+   "tip"
+  ],
+  "Copy this report": [
+   "button"
+  ],
+  "Copyright and license": [
+   "group"
+  ],
+  "Correlation Lc:": [
+   "label"
+  ],
+  "Cost landscape...": [
+   "button"
+  ],
+  "Customize": [
+   "button"
+  ],
+  "DOI": [
+   "header"
+  ],
+  "Dark": [
+   "combo"
+  ],
+  "Data": [
+   "header"
+  ],
+  "Delete the newest fit and return to the one before it, with the settings it was run with. If the newest fit was written to the stack, the stack gets back the thicknesses and roughness it had before that fit.": [
+   "tip"
+  ],
+  "Detach R and T": [
+   "button"
+  ],
+  "Detail": [
+   "header"
+  ],
+  "Device": [
+   "header"
+  ],
+  "Direction:": [
+   "label"
+  ],
+  "Do not use the same window for every device": [
+   "button"
+  ],
+  "Documentation": [
+   "tab"
+  ],
+  "Drag a row by its number to move that layer through the stack. Everything the row carries moves with it.": [
+   "tip"
+  ],
+  "Drag to move the view, right-drag to stretch an axis.": [
+   "tip"
+  ],
+  "Draw a two-layer sweep as a color map.": [
+   "tip"
+  ],
+  "Draw a two-layer sweep as a surface.": [
+   "tip"
+  ],
+  "Draw n and k of the ticked materials on one shared wavelength axis, with k logarithmic. A verdict in this table is a summary; the plot is where two datasets that grade the same are seen to differ.": [
+   "tip"
+  ],
+  "Draw the material chosen below on the n and k plots, as a dashed line beside the fitted pair. It is a reference to compare against and takes no part in the fit. Use it to see whether the film you measured agrees with a published determination of the same material.": [
+   "tip"
+  ],
+  "Draw the profile at this wavelength": [
+   "tip"
+  ],
+  "E:": [
+   "label"
+  ],
+  "EQE": [
+   "header",
+   "label"
+  ],
+  "EU (meV)": [
+   "header"
+  ],
+  "Edit axis, curve and image parameters": [
+   "tip"
+  ],
+  "Eg,PV (eV)": [
+   "header"
+  ],
+  "Enable": [
+   "button"
+  ],
+  "Evaluate and fit": [
+   "group"
+  ],
+  "Experimental data": [
+   "group"
+  ],
+  "Export fit data...": [
+   "button"
+  ],
+  "Export n, k, α...": [
+   "button"
+  ],
+  "Export n, k...": [
+   "button"
+  ],
+  "Export report...": [
+   "button"
+  ],
+  "Export spectra...": [
+   "button"
+  ],
+  "Export summary CSV...": [
+   "button"
+  ],
+  "Export sweep data...": [
+   "button"
+  ],
+  "Export...": [
+   "button"
+  ],
+  "Extract n and k": [
+   "button"
+  ],
+  "Film thickness": [
+   "label"
+  ],
+  "Filters on the author and year in the material's name, for example Palm or Holman 2013. A word of the author tag must begin with what is typed, so Li finds Li, Liu and Lin. Accents need not be typed. Both boxes apply together.": [
+   "tip"
+  ],
+  "Filters on the material name and on nothing else. Typing Ag finds the two silvers and not the papers by an author whose name starts the same way, which is what a table sorted by reference does when it is typed into. Subscripts need not be typed: MAPbI3 finds MAPbI₃.": [
+   "tip"
+  ],
+  "Find author": [
+   "label"
+  ],
+  "Find material": [
+   "label"
+  ],
+  "Find, then Enter for the next match": [
+   "placeholder"
+  ],
+  "Fit": [
+   "header"
+  ],
+  "Fit A": [
+   "button"
+  ],
+  "Fit R": [
+   "button"
+  ],
+  "Fit R / T": [
+   "button",
+   "tab"
+  ],
+  "Fit T": [
+   "button"
+  ],
+  "Fit against:": [
+   "label"
+  ],
+  "Fit details": [
+   "button"
+  ],
+  "Fit layer thicknesses to measured R and T, on the Fit R / T tab beside this one": [
+   "tip"
+  ],
+  "Fit over every wavelength the two files share. Untick to set the ends by hand, which is what to do when the blue or the red end of the measurement is noisy or the film is opaque there.": [
+   "tip"
+  ],
+  "Fit the curve": [
+   "combo"
+  ],
+  "Fit the ticked layer thickness(es) to the imported spectra. Tick at least one layer, and one of Fit R, Fit T or Fit A with its file loaded.": [
+   "tip"
+  ],
+  "Fit thickness(es) to each device's own measurement": [
+   "button"
+  ],
+  "Fit to IQE": [
+   "button"
+  ],
+  "Fit to:": [
+   "label"
+  ],
+  "Fit value": [
+   "header",
+   "label"
+  ],
+  "Fit wavelength range:": [
+   "label"
+  ],
+  "Fit windows": [
+   "group"
+  ],
+  "Fit σ": [
+   "button"
+  ],
+  "Float the roughness instead of holding it. The bracket below starts at what this stack can actually describe, which is usually a good deal less than it looks: see the note under it.": [
+   "tip"
+  ],
+  "Float the thickness distribution instead of holding it. Capped at a fifth of the layer's own thickness, the same cap the field above uses, because past that the truncated Gaussian reaches negative thickness.": [
+   "tip"
+  ],
+  "Forward": [
+   "button"
+  ],
+  "Forward to next view": [
+   "tip"
+  ],
+  "From measured R and T": [
+   "tab"
+  ],
+  "Front layer": [
+   "header"
+  ],
+  "Front stack  IQE = EQE / [(1 - R - T) Tf]": [
+   "combo"
+  ],
+  "Gaussian thickness spread": [
+   "button"
+  ],
+  "Grade the stack, the loaded measurements and the last IQE analysis against every consistency test. Failures are listed first.": [
+   "tip"
+  ],
+  "Grid": [
+   "header"
+  ],
+  "Group": [
+   "header"
+  ],
+  "Help": [
+   "tab"
+  ],
+  "Hemispherical (integrating sphere)": [
+   "combo",
+   "tip"
+  ],
+  "Hide the checks that passed and those that do not apply.": [
+   "tip"
+  ],
+  "Home": [
+   "button"
+  ],
+  "How it was measured, and the model": [
+   "group"
+  ],
+  "How many times to resample the fitted parameters in order to draw an error band around n and k. Zero draws no band.<br><br>Each draw takes one set of parameters from the fit's covariance, runs it through the same model, and keeps the resulting n and k curves. The band is the spread of those curves, so it shows how much the fit's own uncertainty moves the answer. 200 is enough for a smooth band; more is slower and adds little.<br><br>It is not the full uncertainty. The calculation assumes the residuals are independent from point to point, which noise on a measured spectrum usually is not. A narrow band under a residual plot that still shows structure is describing the fit, not the film, so read the two together.": [
+   "tip"
+  ],
+  "How much of it. In W/m2 this is the total irradiance, 1000 for one sun. In lux it is what a light meter in the room would read, and the conversion runs through the eye's response, so the same lux is about five times more power for sunlight than for a white LED.": [
+   "tip"
+  ],
+  "IQE analysis": [
+   "tab"
+  ],
+  "IQE method:": [
+   "label"
+  ],
+  "Illuminate from the other side. Flips the layer order in place, so what was the exit medium becomes the front. The active layer, the rough interface and every thickness follow. Ticking it twice returns to the original order.": [
+   "tip"
+  ],
+  "Illuminated face": [
+   "label"
+  ],
+  "Impact of dataset choice...": [
+   "button"
+  ],
+  "Import A file...": [
+   "button"
+  ],
+  "Import R file...": [
+   "button"
+  ],
+  "Import T file...": [
+   "button"
+  ],
+  "Import an absorption coefficient and convert it to k. You choose which columns hold the abscissa and α, and what units each is in; k = α λ / 4π follows from those.": [
+   "tip"
+  ],
+  "Import file...": [
+   "button"
+  ],
+  "Import α file...": [
+   "button"
+  ],
+  "Incoh.": [
+   "header"
+  ],
+  "Input data": [
+   "group"
+  ],
+  "Insert a new layer above the selected row.": [
+   "tip"
+  ],
+  "Insert above": [
+   "button"
+  ],
+  "Institutions and funding": [
+   "group"
+  ],
+  "Interband terms": [
+   "label"
+  ],
+  "Interface roughness": [
+   "label"
+  ],
+  "Interface:": [
+   "label"
+  ],
+  "Jsc,EQE": [
+   "header"
+  ],
+  "Jsc,max absorber": [
+   "header"
+  ],
+  "Jsc,max total": [
+   "header"
+  ],
+  "KK": [
+   "header"
+  ],
+  "KK column: truncate at a free-carrier crossover": [
+   "button"
+  ],
+  "Kramers-Kronig": [
+   "tab"
+  ],
+  "Large": [
+   "combo"
+  ],
+  "Lateral correlation length of the roughness, in nm": [
+   "tip"
+  ],
+  "Layer": [
+   "label"
+  ],
+  "Layer A": [
+   "group"
+  ],
+  "Layer B": [
+   "group"
+  ],
+  "Layer:": [
+   "label"
+  ],
+  "Layers to fit (1-3):": [
+   "label"
+  ],
+  "Lc (nm)": [
+   "header"
+  ],
+  "Lc (nm):": [
+   "label"
+  ],
+  "Leibniz Institute for Solid State and Materials Research, Dresden, Germany": [
+   "label"
+  ],
+  "Lets the fit multiply your measured reflectance by one constant, and reports the number it chose in the results table.<br><br>Why: a reflectance that reads uniformly low, from a sample not seated flush or a mis-set reference standard, looks exactly like a film with a low refractive index, and the fit will lower n and raise the thickness to match it.<br><br>How to read the number the fit reports: close to 1.00 means your reflectance scale is sound and nothing was needed. Far from 1.00, say below 0.9 or above 1.1, means the instrument and the model disagree about the overall level, and the film is unlikely to be the reason. Re-measure. Do not keep the number as a correction: a free multiplier on one of the two measurements can also swallow real signal.": [
+   "tip"
+  ],
+  "Light": [
+   "combo"
+  ],
+  "Load a measured absorptance or absorbance spectrum to fit the stack against.": [
+   "tip"
+  ],
+  "Load a measured reflectance spectrum to fit the stack against.": [
+   "tip"
+  ],
+  "Load a measured transmittance spectrum to fit the stack against.": [
+   "tip"
+  ],
+  "Load a reflectance and a transmittance file.": [
+   "label"
+  ],
+  "Load a stack and its settings from a JSON file": [
+   "tip"
+  ],
+  "Load a worked example: a synthetic perovskite cell whose collection efficiency is known, so you can see what the analysis does and check that it recovers the right answer.": [
+   "tip"
+  ],
+  "Load measurements from the IQE tab": [
+   "button"
+  ],
+  "Load reflectance file...": [
+   "button"
+  ],
+  "Load spectrum...": [
+   "combo"
+  ],
+  "Load stack...": [
+   "button"
+  ],
+  "Load transmittance file...": [
+   "button"
+  ],
+  "Log k axis": [
+   "button"
+  ],
+  "Loss budget...": [
+   "button"
+  ],
+  "Mark this layer as the absorber": [
+   "tip"
+  ],
+  "Material": [
+   "header"
+  ],
+  "Material from the loaded nk database": [
+   "button"
+  ],
+  "Materials": [
+   "button",
+   "tip"
+  ],
+  "Materials in stack": [
+   "button"
+  ],
+  "Max": [
+   "header"
+  ],
+  "Max (nm)": [
+   "label"
+  ],
+  "Max (nm):": [
+   "label"
+  ],
+  "Measured device:": [
+   "label"
+  ],
+  "Measurement and sample": [
+   "group"
+  ],
+  "Measurement error:": [
+   "label"
+  ],
+  "Measurements": [
+   "group"
+  ],
+  "Min": [
+   "header"
+  ],
+  "Min (nm)": [
+   "label"
+  ],
+  "Min (nm):": [
+   "label"
+  ],
+  "Minority carrier, uniform field   [eq 17 + 18]": [
+   "combo"
+  ],
+  "Minority-carrier diffusion: fC(0) and fC'(0)": [
+   "combo"
+  ],
+  "Minority-carrier diffusion: fC(0) and ⟨fC⟩": [
+   "combo"
+  ],
+  "Minority-carrier drift-diffusion: fC(0) and fC'(0)": [
+   "combo"
+  ],
+  "Minority-carrier drift-diffusion: fC(0) and ⟨fC⟩": [
+   "combo"
+  ],
+  "Model": [
+   "group"
+  ],
+  "Model T from the stack": [
+   "combo"
+  ],
+  "National University of Comahue and the PROBIEN institute of CONICET, Neuquén, Argentina": [
+   "label"
+  ],
+  "Needed for a conducting oxide, where it is what makes k rise and n fall toward the infrared. Turn it off for a dielectric.": [
+   "tip"
+  ],
+  "New": [
+   "button"
+  ],
+  "Next section": [
+   "button"
+  ],
+  "No Tauc gap could be extracted from Air: fewer than 7 points with k &gt; 0. Align n,k needs one, so it is off for this material.": [
+   "label"
+  ],
+  "No measurement loaded. Click 'Load measurements from the IQE tab' above; there is nothing to fit to until then.": [
+   "tip"
+  ],
+  "Normal": [
+   "combo"
+  ],
+  "Note": [
+   "header"
+  ],
+  "On: the color scale covers the range the sweep produced.<br>Off: it runs from J<sub>SC</sub> = 0 to 1.2 times the highest value in the sweep, so a map that barely varies looks like one.": [
+   "tip"
+  ],
+  "One row per device appears here after Run analysis.": [
+   "label"
+  ],
+  "One row per imported file, each fitted on its own. The last row is the mean and the sample standard deviation across the files, which is the measurement uncertainty on the thickness: a difference between two samples smaller than this is not a difference.": [
+   "tip"
+  ],
+  "Only matters where the substrate absorbs, which for glass is the near ultraviolet. It is treated incoherently, so its exact value never produces fringes.": [
+   "tip"
+  ],
+  "Opaque device (T = 0)": [
+   "combo",
+   "tip"
+  ],
+  "Open a cross-sectional SEM image and measure each interface's rms roughness and correlation length, and each layer's thickness spread, from the traced interfaces. Apply puts one interface's roughness on the stack's rough interface.": [
+   "tip"
+  ],
+  "Open example": [
+   "button"
+  ],
+  "Open recent": [
+   "button"
+  ],
+  "Open session": [
+   "button"
+  ],
+  "OptiQE 0.9 (2026-11-28)<br>Build: cf97c09c752d (2026-11-28 11:45:26 UTC)<br>Data integrity: Running from source, where the data files are working copies. Integrity verification applies to built executables.<br>Python 3.14.0 on Windows 11 (AMD64)<br>NumPy: 2.3.3<br>SciPy: 1.16.3<br>Matplotlib: 3.10.7<br>openpyxl: 3.1.5<br>Materials file: nk_optical_constants.xlsx<br>Materials available: 685<br>Materials cover: 210 to 2500 nm": [
+   "label"
+  ],
+  "Optical and charge-collection analysis of thin-film solar cells. Transfer matrix modeling of the stack, thickness fitting against measured reflectance, the front-stack transmittance T<sub>f</sub> that corrects EQE, collection efficiency f<sub>C</sub> from the IQE, analytical f<sub>C</sub>(x) models, Kramers-Kronig transforms and a consistency panel over all of it.": [
+   "label"
+  ],
+  "Optical loss budget: the photocurrent waterfall, itemized per layer": [
+   "tip"
+  ],
+  "Optical model": [
+   "group"
+  ],
+  "Optical stack": [
+   "tab"
+  ],
+  "Optical-constant uncertainty...": [
+   "button"
+  ],
+  "Palm, Fujiwara, 2015": [
+   "placeholder"
+  ],
+  "Pan": [
+   "button"
+  ],
+  "Parameter": [
+   "header"
+  ],
+  "Parameters (tick at most 3 to fit)": [
+   "group"
+  ],
+  "Parasitic": [
+   "header"
+  ],
+  "Per-band agreement between the fit and the measurement appears here after Extract n and k.": [
+   "label"
+  ],
+  "Photon energy (eV)": [
+   "button"
+  ],
+  "Pick a layer, its thickness range and a set of n,k datasets; each is put in the layer and its thickness fitted to the imported R or T, and the sets are ranked by how well the model then matches the measurement. The best can be written into the Stack tab from there.": [
+   "tip"
+  ],
+  "Pick a model, set the parameters, and click Calculate. No measurement is needed for that. To fit, load EQE files on the IQE tab first.": [
+   "label"
+  ],
+  "Pick a source and click Compute Kramers-Kronig.": [
+   "label"
+  ],
+  "Plot selected": [
+   "button"
+  ],
+  "Previous section": [
+   "button"
+  ],
+  "Publication": [
+   "button"
+  ],
+  "Put the extracted constants into the in-memory materials database so any layer can use them. They are not saved to disk until the database is exported from the Kramers-Kronig tab.": [
+   "tip"
+  ],
+  "Puts the reference on the clipboard in ACS style.": [
+   "tip"
+  ],
+  "Quick start": [
+   "tab"
+  ],
+  "R RMSE (pp)": [
+   "header"
+  ],
+  "R bias (pp)": [
+   "header"
+  ],
+  "R measured as:": [
+   "label"
+  ],
+  "RMS roughness of the interface, in nm.": [
+   "tip"
+  ],
+  "RMS roughness of the interface.": [
+   "tip"
+  ],
+  "Read the values of the strong-absorption fit on the IQE tab into the table again, over anything typed here. They are also taken on their own whenever that analysis is run again.": [
+   "tip"
+  ],
+  "Read this document again from its file.": [
+   "tip"
+  ],
+  "Recentres every min/max above on its layer's current thickness. Kept manual on purpose: doing it automatically after each fit is what made repeat fits walk instead of converge.": [
+   "tip"
+  ],
+  "Redo": [
+   "button"
+  ],
+  "Redo the change just undone, and show it  (Ctrl+Y)": [
+   "tip"
+  ],
+  "Reference": [
+   "header"
+  ],
+  "Reflectance": [
+   "combo",
+   "header",
+   "tip"
+  ],
+  "Reflectance and transmittance": [
+   "combo"
+  ],
+  "Reflectance column:": [
+   "label"
+  ],
+  "Reflectance geometry": [
+   "label"
+  ],
+  "Refresh": [
+   "button"
+  ],
+  "Register this n,k pair as a material, selectable immediately on the Stack definition, Thickness Sweep and IQE tabs.": [
+   "tip"
+  ],
+  "Reload": [
+   "button"
+  ],
+  "Remove": [
+   "button"
+  ],
+  "Remove every loaded measurement from this tab.": [
+   "tip"
+  ],
+  "Remove the rows that name the ambient. The solve already leaves them out, so this changes the table and not the result.": [
+   "tip"
+  ],
+  "Remove the selected rows from the stack.": [
+   "tip"
+  ],
+  "Reopen a stack, its runtime materials and every tab setting  (Ctrl+O)": [
+   "tip"
+  ],
+  "Reopen one of the last sessions opened or saved": [
+   "tip"
+  ],
+  "Require the model to reproduce the intercept and slope that the strong-absorption analysis measured, IQE = fC(0) + fC'(0)⟨x⟩.\n\nThese are properties of the same fC(x) the model describes, so this enforces consistency between the transport model, the TMM generation profile and the linear-limit analysis.\n\nThe slope is taken against ⟨x⟩, the first moment of the generation profile, not against α⁻¹: the expansion is exact to first order in ⟨x⟩, while α⁻¹ is the Beer-Lambert special case a stack with a back reflector does not satisfy.": [
+   "tip"
+  ],
+  "Resample to at most 4000 points": [
+   "button"
+  ],
+  "Reset": [
+   "button"
+  ],
+  "Reset brackets to current thickness ±50%": [
+   "button"
+  ],
+  "Responsible Electronics in the Climate Change Era, TU Dresden, Germany": [
+   "label"
+  ],
+  "Reverse stack order": [
+   "button"
+  ],
+  "Rough\nbelow": [
+   "header"
+  ],
+  "Roughness σ:": [
+   "label"
+  ],
+  "Run Fit": [
+   "button"
+  ],
+  "Run all checks": [
+   "button"
+  ],
+  "Run analysis": [
+   "button"
+  ],
+  "Run sweep": [
+   "button"
+  ],
+  "Run the Consistency tab. It grades every self-test the tool can perform, failures first, and it is the fastest way to find out that an input is wrong rather than a fit.<br><br>Two limits are worth carrying in your head. Everything the model says about a device is conditional on the layer stack being right, and the tool cannot verify the stack for you: it can only tell you when the measurement contradicts it. And f<sub>C</sub>(0) is an extrapolation, so quote it with the systematic error bar the tool reports, not with the regression error alone.<br><br>Calculations are for normal incidence, unpolarised light.": [
+   "label"
+  ],
+  "R² EU": [
+   "header"
+  ],
+  "R² str": [
+   "header"
+  ],
+  "R² weak": [
+   "header"
+  ],
+  "Save": [
+   "button"
+  ],
+  "Save a copy...": [
+   "button"
+  ],
+  "Save materials database as...": [
+   "button"
+  ],
+  "Save session": [
+   "button"
+  ],
+  "Save stack...": [
+   "button"
+  ],
+  "Save the measured and the fitted spectra of the last fit to a file.": [
+   "tip"
+  ],
+  "Save the result of every check, with its threshold and detail, to a file.": [
+   "tip"
+  ],
+  "Save the results table, one row per device, as a CSV file.": [
+   "tip"
+  ],
+  "Save the stack and these settings to a JSON file": [
+   "tip"
+  ],
+  "Save the table of the sweep to a file.": [
+   "tip"
+  ],
+  "Save this document as a file of your own.": [
+   "tip"
+  ],
+  "Save this figure as PNG, PDF or SVG at publication resolution.": [
+   "tip"
+  ],
+  "Save what this tab has calculated to a file.": [
+   "tip"
+  ],
+  "Saves the stack, the materials added at runtime with their n,k data, and the IQE and collection-model settings, so a result can be reopened exactly.  (Ctrl+S)": [
+   "tip"
+  ],
+  "Scale the R and T axes to what they show rather than 0 to 1. A reflectance of a few percent is otherwise a line along the bottom.": [
+   "tip"
+  ],
+  "Scan σ...": [
+   "button"
+  ],
+  "Search the whole bracket before fitting": [
+   "button"
+  ],
+  "Select 1 to 3 layers to fit (front layer 0 and exit layer are not fittable)": [
+   "group"
+  ],
+  "Set by hand": [
+   "combo"
+  ],
+  "Set the level as an irradiance or as an illuminance. Outdoor and space work uses W/m2; indoor work uses lux, because that is what the lighting standards and the light meter speak.": [
+   "tip"
+  ],
+  "Set up a stack and click Compute.": [
+   "label"
+  ],
+  "Show": [
+   "label"
+  ],
+  "Show failures and warnings only": [
+   "button"
+  ],
+  "Show how far the fit sits from the measurement, band by band: the root mean square difference and the average signed difference, in percentage points, for reflectance and transmittance. A bias much larger than the scatter in one band means the model is missing something there rather than merely noisy.": [
+   "tip"
+  ],
+  "Single active layer, ambipolar diffusion": [
+   "combo"
+  ],
+  "Single active layer, drift and diffusion": [
+   "combo"
+  ],
+  "Single active layer, minority-carrier diffusion only": [
+   "combo"
+  ],
+  "Single rough interface (optional)": [
+   "group"
+  ],
+  "Solar cell operation": [
+   "group"
+  ],
+  "Solar operation": [
+   "tab"
+  ],
+  "Solve this layer incoherently": [
+   "tip"
+  ],
+  "Sources": [
+   "button"
+  ],
+  "Spectrum": [
+   "label"
+  ],
+  "Specular (detector at the mirror angle)": [
+   "combo"
+  ],
+  "Spread": [
+   "header"
+  ],
+  "Spread the wavelengths evenly across the computed range again": [
+   "tip"
+  ],
+  "Spread σ:": [
+   "label"
+  ],
+  "Stack definition": [
+   "tab"
+  ],
+  "Stack: Air<br>Absorber: [0] Air (set by the Active radio button on the Stack definition tab). α and T<sub>f</sub> both come from this material.": [
+   "label"
+  ],
+  "Status": [
+   "header"
+  ],
+  "Step (nm):": [
+   "label"
+  ],
+  "Strong absorption": [
+   "label"
+  ],
+  "Sub-gap": [
+   "header"
+  ],
+  "Sub-gap absorption (Urbach)": [
+   "label"
+  ],
+  "Subplots": [
+   "button"
+  ],
+  "Substrate": [
+   "label"
+  ],
+  "Substrate thickness": [
+   "label"
+  ],
+  "T RMSE (pp)": [
+   "header"
+  ],
+  "T bias (pp)": [
+   "header"
+  ],
+  "T front stack": [
+   "header"
+  ],
+  "T measured as:": [
+   "label"
+  ],
+  "Take the anchor value from the tabulated n": [
+   "button"
+  ],
+  "Take the measurements loaded on the IQE tab, so that a model can be fitted to them.": [
+   "tip"
+  ],
+  "Target layer: (no stack yet)": [
+   "label"
+  ],
+  "Tauc-Lorentz terms for the interband absorption. Start at one. Add a second only if the residuals show structure the first cannot follow: extra terms always lower the residual and can trade against the thickness.": [
+   "tip"
+  ],
+  "Text": [
+   "label"
+  ],
+  "Tf into absorber": [
+   "header"
+  ],
+  "Tf only: EQE / Tf": [
+   "combo"
+  ],
+  "The nearest computed wavelength to this one is used": [
+   "tip"
+  ],
+  "The size of the interface text, and of the labels on every figure with it. Normal is the size the window was laid out at. Large is for a projector or a large screen, and widens the tables and boxes to match rather than clipping them.": [
+   "tip"
+  ],
+  "The spectrum every photocurrent in this session is computed against. AM1.5G at 1000 W/m2 is the terrestrial standard and the default. AM0 is the extraterrestrial spectrum, for space. For indoor work load your lamp's measured spectrum and set the illuminance in lux: the 2026 consensus on indoor photovoltaic measurement asks for 50, 200 and 1000 lx, and for a lamp matching one of the CIE white LED illuminants. A color temperature does not determine a spectrum, so there is no canned indoor light here and measuring your own is the point.": [
+   "tip"
+  ],
+  "Thickness range": [
+   "label"
+  ],
+  "Thickness spread (optional)": [
+   "group"
+  ],
+  "Thickness spread samples: the quadrature points used when this layer is marked with a thickness spread. Fifteen integrate the distribution far past the precision of any measurement this will be compared against.": [
+   "tip"
+  ],
+  "Thickness sweep": [
+   "group"
+  ],
+  "This build": [
+   "group"
+  ],
+  "This layer has no thickness to spread.": [
+   "tip"
+  ],
+  "Tick when the thinner layer at the rough interface follows the surface under it, as a self-assembled monolayer (MeO-2PACz) does on rough ITO. Leave unticked for a layer that levels it, as PTAA does: its top is close to flat, so it must be thicker than the roughness and σ is capped at its thickness.\n\nThe optical model has one rough interface. Every other interface is flat and each layer keeps its thickness, so the roughness is not carried to the layers above. This tick changes the largest σ that can be entered, not the scattering calculation.": [
+   "tip"
+  ],
+  "Tidy up": [
+   "button"
+  ],
+  "Transform": [
+   "group"
+  ],
+  "Transmittance": [
+   "combo",
+   "header"
+  ],
+  "Transmittance is the same from either side. Reflectance is not, once the film absorbs.": [
+   "tip"
+  ],
+  "Transmittance reference": [
+   "label"
+  ],
+  "Transmittance source:": [
+   "label"
+  ],
+  "Treat the boundary below this layer as rough": [
+   "tip"
+  ],
+  "Trim edge points:": [
+   "label"
+  ],
+  "Try other materials...": [
+   "button"
+  ],
+  "Two-column file (wavelength_nm, value)": [
+   "button"
+  ],
+  "Uncertainty draws": [
+   "label"
+  ],
+  "Undo": [
+   "button"
+  ],
+  "Undo the last change to a field, and show it  (Ctrl+Z)": [
+   "tip"
+  ],
+  "Unit": [
+   "header"
+  ],
+  "Value": [
+   "header"
+  ],
+  "Verdict": [
+   "header"
+  ],
+  "Version 0.9, 2026-11-28": [
+   "label"
+  ],
+  "View:": [
+   "label"
+  ],
+  "W/m²": [
+   "combo"
+  ],
+  "Walk layer thickness against roughness and look at the cost surface. These two trade against each other, and a single optimum hides that.": [
+   "tip"
+  ],
+  "Walk one or two parameters and look at the cost surface. This is how to tell a determined parameter from one the optimizer merely landed on.": [
+   "tip"
+  ],
+  "Wavelength (nm)": [
+   "button",
+   "label"
+  ],
+  "Wavelength range (nm):": [
+   "label"
+  ],
+  "Wavelength range to fit": [
+   "label"
+  ],
+  "Wavelengths (nm)": [
+   "label"
+  ],
+  "Weak absorption": [
+   "label"
+  ],
+  "Weighted adds the two numbers as extra data points, each divided by its own sigma. Where the measurement is informative it constrains; where it is not, it steps back. fC'(0) is often unresolved, so this is the safer default.\n\nHard forces the model to reproduce both exactly, which reduces the free parameter count but treats two uncertain numbers as certain.": [
+   "tip"
+  ],
+  "What the choice of optical constants for the selected layer is worth, in mA/cm² of absorber photocurrent, across every dataset in the library for that material": [
+   "tip"
+  ],
+  "What these mean": [
+   "label"
+  ],
+  "Where each material's optical constants came from, and how to cite them. A published result is built on other people's measurements and owes them a reference.": [
+   "tip"
+  ],
+  "Whole device  IQE = EQE / (1 - R - T)": [
+   "combo"
+  ],
+  "Whole device: EQE / (1 - R - T)": [
+   "combo"
+  ],
+  "Williams Foundation, Buenos Aires, Argentina": [
+   "label"
+  ],
+  "With the thickness free the fit determines n*d well and splits it into n and d using the reflectance amplitude. If you have measured the thickness independently, fix it here: fitting a quantity you already measured is the first thing a referee will ask about.": [
+   "tip"
+  ],
+  "Write a Word document with everything needed to report this work: the model, the stack and each thickness, where every n and k came from with its DOI, the fit windows, the collection model and its parameters with their errors, the results and the figures. You tick which parts you used. The references can also be written for a citation manager.": [
+   "tip"
+  ],
+  "Write every material, including ones added here, to an .xlsx in the format 'Load materials file...' reads.": [
+   "tip"
+  ],
+  "Write the computed spectra to a text file, against wavelength or photon energy, on a step you choose": [
+   "tip"
+  ],
+  "Writes the fitted thicknesses into the stack and recomputes. The min and max brackets above are left as you set them, so running the fit again starts from the value just applied and returns the same answer.": [
+   "tip"
+  ],
+  "X axis:": [
+   "label"
+  ],
+  "Zoom": [
+   "button"
+  ],
+  "Zoom to a rectangle: drag a box over the region to enlarge. Right-drag zooms back out.": [
+   "tip"
+  ],
+  "absolute": [
+   "combo",
+   "tip"
+  ],
+  "allow a reflectance calibration factor": [
+   "button"
+  ],
+  "d (nm)": [
+   "header"
+  ],
+  "f<sub>C</sub>(x) = f<sub>C</sub>(0) cosh(x/La) + f<sub>C</sub>&#x27;(0) La sinh(x/La). f<sub>C</sub>(0) and f<sub>C</sub>&#x27;(0) come from the strong-absorption fit on the IQE tab, so La is the one parameter left to fit.": [
+   "label"
+  ],
+  "f<sub>C</sub>(x) axis:": [
+   "label"
+  ],
+  "fC'(0) α⁻¹ (nm⁻¹)": [
+   "header"
+  ],
+  "fC'(0) ⟨x⟩ (nm⁻¹)": [
+   "header"
+  ],
+  "fC(0) α⁻¹": [
+   "header"
+  ],
+  "fC(0) ⟨x⟩": [
+   "header"
+  ],
+  "f_path": [
+   "header"
+  ],
+  "film side": [
+   "combo"
+  ],
+  "fit cost": [
+   "header"
+  ],
+  "fit the thickness": [
+   "button"
+  ],
+  "free-carrier (Drude) term": [
+   "button"
+  ],
+  "from": [
+   "label"
+  ],
+  "front surface only": [
+   "combo"
+  ],
+  "full range": [
+   "button"
+  ],
+  "hard": [
+   "combo"
+  ],
+  "holds": [
+   "label"
+  ],
+  "k -> n  (well conditioned)": [
+   "combo"
+  ],
+  "k -> n is the well-conditioned direction: the w'*k(w') weighting suppresses the contribution of the unmeasured far infrared.": [
+   "label"
+  ],
+  "lux": [
+   "combo"
+  ],
+  "measured as": [
+   "label"
+  ],
+  "n -> k  (sensitive to window width)": [
+   "combo"
+  ],
+  "n at that wavelength:": [
+   "label"
+  ],
+  "n,k tools": [
+   "button"
+  ],
+  "nm": [
+   "label"
+  ],
+  "no reflectance loaded": [
+   "label"
+  ],
+  "no transmittance loaded": [
+   "label"
+  ],
+  "overlay the substrate-tab material": [
+   "button"
+  ],
+  "pn structure, three active regions": [
+   "combo"
+  ],
+  "referenced to bare substrate": [
+   "combo"
+  ],
+  "slope (nm)": [
+   "header"
+  ],
+  "stat": [
+   "header"
+  ],
+  "step": [
+   "label"
+  ],
+  "substrate side": [
+   "combo"
+  ],
+  "syst α⁻¹": [
+   "header"
+  ],
+  "syst ⟨x⟩": [
+   "header"
+  ],
+  "to": [
+   "label"
+  ],
+  "total (rear surface included)": [
+   "combo"
+  ],
+  "weighted by its error bar": [
+   "combo"
+  ],
+  "σ (nm)": [
+   "header"
+  ],
+  "σ (nm):": [
+   "label"
+  ],
+  "σd (nm)": [
+   "header"
+  ],
+  "◀ Back": [
+   "button"
+  ],
+  "⟨fC⟩": [
+   "header"
+  ],
+  "⟨x⟩:": [
+   "label"
+  ]
+ }
+}

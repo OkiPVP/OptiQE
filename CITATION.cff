@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the method paper below."
+title: "OptiQE"
+abstract: >-
+  Optical and charge-collection analysis of thin-film solar cells. Transfer
+  matrix modeling of the layer stack, thickness fitting against measured
+  reflectance, the front-stack transmittance Tf used to correct EQE, collection
+  efficiency fC extracted from the IQE, analytical fC(x) models, Kramers-Kronig
+  transforms, and a consistency panel that grades every self-test the tool can
+  perform.
+type: software
+license: MIT
+authors:
+  - family-names: Heffner
+    given-names: Herman
+    affiliation: "IFW Dresden, Leibniz Institute for Solid State and Materials Research"
+    orcid: "https://orcid.org/0000-0002-8781-7173"
+  - family-names: Taretto
+    given-names: Kurt
+    affiliation: "Universidad Nacional del Comahue"
+version: "0.9"
+date-released: "2026-11-28"
+keywords:
+  - transfer matrix method
+  - thin-film solar cells
+  - perovskite photovoltaics
+  - external quantum efficiency
+  - collection efficiency
+  - optical modeling
+license-url: "LICENSE.txt"
+references:
+  - type: article
+    title: >-
+      Simple Detection of Imperfect Charge Extraction at Contacts - Application
+      to Perovskite Solar Cells
+    authors:
+      - family-names: Taretto
+        given-names: Kurt
+      - family-names: Heffner
+        given-names: Herman
+      - family-names: Bautista-Quijano
+        given-names: "Jose Roberto"
+      - family-names: Córdoba
+        given-names: Matías
+      - family-names: Olguín
+        given-names: Enzo
+      - family-names: Bou
+        given-names: Agustín
+      - family-names: Du
+        given-names: Yitian
+      - family-names: Rivkin
+        given-names: Boris
+      - family-names: Vaynzof
+        given-names: Yana
+    journal: "Advanced Energy Materials"
+    year: 2025
+    volume: 15
+    issue: 48
+    start: "e04734"
+    doi: "10.1002/aenm.202504734"
