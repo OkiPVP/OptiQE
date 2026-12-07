@@ -42,7 +42,7 @@ def base_name(material: str) -> str:
 
     (2026-11-28) Only the trailing " [qualifier]" and " (Author Year)" groups are
     taken off. Cutting at the first bracket made every formula with a
-    parenthesis, "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2021)",
+    parenthesis, "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2022)",
     the material "Cs₀.₀₅"."""
     name = material.strip()
     while True:

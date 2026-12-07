@@ -3,7 +3,7 @@ Negative controls for the Kramers-Kronig grade of the Solar RRL survey: what
 the transform detects when a known fault is put into data that are exactly
 causal.
 
-    python tools/make_kk_controls.py
+    python tools/make_kk_controls.py [--descriptor] [--csv <out.csv>]
 
 The 49 commercial transparent-conductor columns computed from the published
 Drude, pole and Tauc-Lorentz parameters of Palm et al. are causal by
@@ -88,6 +88,9 @@ def faults(lam, n, k):
     yield "k shift", "0.08 eV", n, np.clip(shifted(0.08), 0, None)
 
 
+ROWS = []   # one row per (set, fault, size), written by --csv <path>
+
+
 def run(label, cols, thresholds):
     base = {m: residual(*c) for m, c in cols.items()}
     base = {m: v for m, v in base.items() if np.isfinite(v[0])}
@@ -104,6 +107,10 @@ def run(label, cols, thresholds):
         r = np.array(vals)
         print(f"   {kind:11s} {size:12s} detected by rms {100*np.nanmean(r[:, 0] > thresholds[0]):5.1f}%, "
               f"by the local verdict {100*np.nanmean(r[:, 1] > thresholds[1]):5.1f}%")
+        ROWS.append({"set": label, "columns": len(base), "fault": kind, "size": size,
+                     "detected_by_whole_window_pct": round(100 * float(np.nanmean(r[:, 0] > thresholds[0])), 1),
+                     "detected_by_local_residual_pct": round(100 * float(np.nanmean(r[:, 1] > thresholds[1])), 1),
+                     "limit_whole_window_pct": round(thresholds[0], 2), "limit_local_pct": round(thresholds[1], 2)})
     return base
 
 
@@ -138,6 +145,13 @@ def main() -> int:
     g = [q for q in graded if q.graded]
     print(f"survey: {sum(q.grade == 'Inconsistent' for q in g)} of {len(g)} gradeable are Inconsistent; "
           f"{sum(q.error_pct > thresholds[0] for q in g)} have an rms above {thresholds[0]:.2f}%")
+    if "--csv" in sys.argv:
+        import csv
+        out = Path(sys.argv[sys.argv.index("--csv") + 1])
+        with open(out, "w", newline="", encoding="utf-8-sig") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(ROWS[0]))
+            w.writeheader(); w.writerows(ROWS)
+        print(f"wrote {out} ({len(ROWS)} rows)")
     return 0
 
 

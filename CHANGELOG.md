@@ -2,7 +2,7 @@
 
 Changes per version, newest first.
 
-## 0.9 - 2026-11-28  ·  first public version
+## 0.9 - 2026-12-07  ·  first public version
 
 First public release of OptiQE, published with the SoftwareX manuscript that
 describes it. Earlier builds were shared only among the authors and are not

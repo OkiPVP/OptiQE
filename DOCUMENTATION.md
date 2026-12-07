@@ -1977,7 +1977,7 @@ arose, and each column's note says what was done:
 - A figure trace whose `k` ran under the figure's resolution (a pixel, or an
   axis line) is bridged. Each flank is continued into the band at its own
   logarithmic slope, held under the resolution and over the 0.1 cm⁻¹ floor:
-  the ITO of Liu 2021 and both of Manzoor 2018, PBQx-TF:ASe-5 of Xiao 2023, and
+  the ITO of Liu 2021 and both of Manzoor 2018, PBQx-TF:ASe-5 of Xiao 2024, and
   the rounded MoOₓ table of Macco 2015.
 - A trace that is pixel noise near its axis is replaced by a smooth fit to the
   whole trace: MoO₃ of Zhang 2024, whose triangle markers also notched it.
@@ -1986,7 +1986,7 @@ arose, and each column's note says what was done:
   and the MAPbBr₃ crystal of Ishteev 2022.
 - Holes of one to three points are interpolated in ln `k`.
 
-Every stretch a tool wrote is listed in the workbook's **Modelled k** sheet,
+Every stretch a tool wrote is listed in the workbook's **Modeled k** sheet,
 together with two tails continued by hand earlier, and the sub-gap grade reads a
 column only up to its first modeled stretch. A filled tail is used in a solve,
 but it is never graded as if it were measured. The only

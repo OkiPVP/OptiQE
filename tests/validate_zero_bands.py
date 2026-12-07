@@ -2,7 +2,7 @@
 Zero bands filled, and graded on what the sources measured (5.4.7).
 
 tools/fill_zero_bands.py filled every run of k = 0 that sat between absorbing
-points, and listed each stretch it modeled in the workbook's "Modelled k"
+points, and listed each stretch it modeled in the workbook's "Modeled k"
 sheet. What is checked here: that no such run is left except the ones the 0.1
 per cm floor rule makes on purpose; that every fill stays inside what its
 source allows; that the sheet survives the reader's cache; that the sub-gap
@@ -96,7 +96,7 @@ for name, e in ENTRIES.items():
     check(f"{name[:40]}: tail falls, then stays at zero", bool(falls),
           f"from {lo:.0f} nm")
 
-print("\n=== 3. The Modelled k sheet ===")
+print("\n=== 3. The Modeled k sheet ===")
 names = set(db.names)
 rows = [(m, a, b) for m, spans in db.modelled.items() for a, b in spans]
 check("every modeled stretch names a column of the workbook",

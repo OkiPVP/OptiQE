@@ -710,7 +710,7 @@ def sub_gap_floor(lambda_nm, k, modelled=()) -> SubGapQuality:
     Grade the tail of one material's absorption, on the source's own values.
 
     `modelled` is the column's (from_nm, to_nm) stretches that a tool wrote
-    rather than a source measured (the workbook's "Modelled k" sheet, 5.4.7).
+    rather than a source measured (the workbook's "Modeled k" sheet, 5.4.7).
     The column is cut at the first one wide enough to count as a hole: a tail
     continued to the floor, or a zero band bridged, says nothing about how far
     the measurement reached, and grading it would certify the continuation.

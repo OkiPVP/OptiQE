@@ -12,7 +12,7 @@ https://doi.org/10.1002/aenm.202504734). Each intercept is reported with a stati
 and a systematic error from the choice of fit window, and a consistency panel tests the
 optical model against the measurement.
 
-Version 0.9, released 2026-11-28. MIT license (see `LICENSE.txt`; the interface uses Qt
+Version 0.9, released 2026-12-07. MIT license (see `LICENSE.txt`; the interface uses Qt
 through PySide6 under LGPL v3, see `THIRD_PARTY_LICENSES.md`).
 
 ## What it does
@@ -64,7 +64,7 @@ macOS (Apple silicon and Intel) and Linux (x86-64, glibc 2.35 or newer) builds a
 to each release as well. They are made by the `build-unix` workflow (run by hand) from `build_unix.spec` and
 each one passed its `--selftest` before packaging. They are not code-signed: on first start
 macOS reports that the developer cannot be verified, and the app is allowed in System
-Settings > Privacy & Security. The interface has been checked on Windows only. To build on a
+Settings > Privacy & Security. The interface has been checked on Windows 10 and 11, Ubuntu 24.04 and macOS 27. To build on a
 Mac or a Linux machine yourself:
 
 ```

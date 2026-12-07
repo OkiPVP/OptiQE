@@ -789,7 +789,10 @@ def main():
         app.processEvents()
         used = tab.results[0].strong.window_nm
         check("a hand-set strong window is the window that was fitted",
-              used is not None and 205.0 <= used[0] <= 215.0 and 240.0 <= used[1] <= 255.0,
+              # ends at 236 nm since the FAPbI3 (Ndione 2016) n,k figure trace of
+              # 2026-12-06: its 1/alpha has no point between 236.3 and 253.1 nm
+              # (checked 2026-12-07); the 11-28 data reached 248 nm
+              used is not None and 205.0 <= used[0] <= 215.0 and 230.0 <= used[1] <= 250.0,
               str(used))
         reach = max((float(np.nanmax(ln.get_xdata())) for ln in canvas.ax_strong.lines
                      if len(ln.get_xdata())), default=0.0)
@@ -1732,8 +1735,9 @@ def main():
     check("so a crossover is refused a grade and says where it crosses",
           all(not v.graded and "free-carrier" in v.note for v in refused),
           refused[0].note[:58])
+    # FTO (von Rottkay 1996) crosses at 1720 nm since its column is the trace of the paper's Fig. 7 (2026-12-06)
     check("and the refusal quotes the onset the paper quotes",
-          all(str(nm) in v.note for v, nm in zip(refused, (1262, 1232, 1708, 1728))),
+          all(str(nm) in v.note for v, nm in zip(refused, (1262, 1232, 1708, 1720))),
           "; ".join(v.note.split("about ")[1][:8] for v in refused))
 
     set_crossover_grading(True)

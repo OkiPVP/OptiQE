@@ -1979,7 +1979,7 @@ tabulada que es el ruido del propio ajuste se sustituye por el borde continuado
 con su pendiente de Urbach hasta el suelo. Los huecos de uno a tres puntos se
 interpolan en ln `k`.
 
-Cada tramo escrito por una herramienta figura en la hoja **Modelled k** del libro,
+Cada tramo escrito por una herramienta figura en la hoja **Modeled k** del libro,
 junto con dos colas continuadas antes a mano. La calificación sub-gap lee una
 columna solo hasta su primer tramo modelado: una cola rellenada se usa en el
 cálculo, pero nunca se califica como si fuera medida.

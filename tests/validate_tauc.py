@@ -215,7 +215,7 @@ from tmm.bandgap import solve_shift_for_gap
 
 _db = MaterialDatabase(str(DATA))
 _lam = _db.wavelength
-_k = np.imag(_db.nk("FAPbI\u2083 [1.56] (Ndione 2016)", _lam))
+_k = np.imag(_db.nk("FAPbI\u2083 [1.50] (Ndione 2016)", _lam))
 _t0 = time.perf_counter()
 _delta, _achieved, _msg = solve_shift_for_gap(_lam, _k, 1.60)
 _elapsed = time.perf_counter() - _t0

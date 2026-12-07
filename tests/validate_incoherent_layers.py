@@ -50,7 +50,7 @@ def device(lam):
     """The bundled p-i-n stack, glass superstrate in front."""
     db = MaterialDatabase(str(DATA_DIR / "nk_optical_constants.xlsx"))
     names = ["Glass [soda-lime, 10 ppm Fe] (Vogt 2016)", "ITO (Minenkov 2024)",
-             "Meo2PACZ", "FAPbI₃ [1.56] (Ndione 2016)", "PCBM (Gevaerts 2011)",
+             "Meo2PACZ", "FAPbI₃ [1.50] (Ndione 2016)", "PCBM (Gevaerts 2011)",
              "BCP (Liu 2005)", "Ag (Ciesielski 2017)", "Air"]
     n = db.stack_nk([db.resolve(m) for m in names], lam)
     th = np.array([0, 124, 3, 600, 20, 5, 80, 0], float)

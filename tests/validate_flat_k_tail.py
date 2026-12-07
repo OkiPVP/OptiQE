@@ -66,7 +66,7 @@ KNOWN = {
     'CuGaSe₂ (Paulson 2003)',
     'CdS crystal ordinary (Ninomiya 1995)',
     'CuIn₀.₃₄Ga₀.₆₆Se₂ (Paulson 2003)',
-    'RbCsFAPbI [1.54] (Tejada 2021)',
+    'RbCsFAPbI [1.54] (Tejada 2022)',
     '(PEA)₂PbI₄ [n=1] [2.32] (Jung 2021)',
     'μc-Si:H [κ 1.0] (Yuguchi 2012)',
     'BiOI [2.07] (Hoye 2017)',
@@ -81,7 +81,7 @@ KNOWN = {
     'P3HT:PC₇₀BM [1:1] (Emmott 2015)',
     'SnOₓ:Sm (Kravets 2011)',
     'DJ (4AMP)MAPb₂I₇ [n=2] [2.11] (Song 2021)',
-    'RbCsMAFAPbBrI [1.60] (Tejada 2021)',
+    'RbCsMAFAPbBrI [1.60] (Tejada 2022)',
     'PCBM (Gevaerts 2011)',
     'CsPbBr₃ [2.31] (Yan 2020)',
     'PTB7 (Hammond 2011)',
@@ -105,8 +105,8 @@ KNOWN = {
     'Polyimide (Campoy-Quiles 2007)',
     'ZnS evaporated (Siqueiros 1988)',
     'FA₀.₈Cs₀.₂PbI₃ [1.58] (Subedi 2018)',
-    'Spiro-TTB (Sittinger 2022)',
-}
+}  # Spiro-TTB (Sittinger 2022) left the backlog 2026-12-06: traced from its figure
+
 
 failures = []
 

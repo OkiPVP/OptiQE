@@ -56,7 +56,8 @@ _CACHE_VERSION = 2
 #: floor, a trace replaced by a smooth fit (5.4.7). One row per stretch:
 #: material, from (nm), to (nm), method, the tool that wrote it. The graders
 #: read only the source's own values; the solver uses every value.
-MODELLED_SHEET = "Modelled k"
+MODELLED_SHEET = "Modeled k"
+MODELLED_SHEET_OLD = "Modelled k"   # name before 2026-12-05 (snapshots and old books)
 
 
 def _cache_path(xlsx_path: str, fingerprint: str) -> "pathlib.Path":
@@ -123,8 +124,9 @@ def _read_workbook(xlsx_path: str):
         ws = wb.worksheets[0]
         raw = list(ws.iter_rows(values_only=True))
         modelled = []
-        if MODELLED_SHEET in wb.sheetnames:
-            for r in wb[MODELLED_SHEET].iter_rows(min_row=2, values_only=True):
+        _ms = MODELLED_SHEET if MODELLED_SHEET in wb.sheetnames else MODELLED_SHEET_OLD
+        if _ms in wb.sheetnames:
+            for r in wb[_ms].iter_rows(min_row=2, values_only=True):
                 if r and r[0] and r[1] is not None and r[2] is not None:
                     modelled.append((str(r[0]).strip(), float(r[1]), float(r[2])))
     finally:
@@ -237,6 +239,8 @@ class MaterialDatabase:
     # the original name failing, because the failure then names a material that
     # never existed.
     LEGACY_NAMES = {
+        # 2026-12-06: Ndione FAPbI3 n,k figure trace, E04 1.50 eV.
+        "FAPbI₃ [1.56] (Ndione 2016)": "FAPbI₃ [1.50] (Ndione 2016)",
         # 2026-11-26: Steger 2022 films retraced, E04 gaps 2.31 and 2.37 eV.
         "(PEA)₂PbI₄ film ordinary [2.65] (Steger 2022)": "(PEA)₂PbI₄ film ordinary [2.31] (Steger 2022)",
         "(PEA)₂PbI₄ film extraordinary [2.56] (Steger 2022)": "(PEA)₂PbI₄ film extraordinary [2.37] (Steger 2022)",
@@ -497,7 +501,7 @@ class MaterialDatabase:
         # 5.4.6. The sub-pixel re-trace moved each E04 across the tag's rounding
         # edge by under 0.002 eV.
         # (2026-11-26: the 5.4.6 alias 'Cs₀.₁FA₀.₉PbI₃ on glass [1.54] (Khan 2024)' removed; that name is the live column again since 2026-11-24)
-        'RbCsFAPbI [1.55] (Tejada 2021)': 'RbCsFAPbI [1.54] (Tejada 2021)',
+        'RbCsFAPbI [1.55] (Tejada 2021)': 'RbCsFAPbI [1.54] (Tejada 2022)',
         # 5.4.6. A weakly absorbing film, said in the name.
         'FAPbI₃ [1.73] (Kato 2017)': 'FAPbI₃ weak edge [1.73] (Kato 2017)',
         # 5.4.6. Re-traced; E04 moved from 1.990 to 1.996 eV.
@@ -521,8 +525,8 @@ class MaterialDatabase:
         "MAPbI₃₋ₓClₓ [1.61] (Chen 2015)": "MAPbI₃₋ₓClₓ [1.60] (Chen 2015)",
         "PM6:L8-BO [1.42] (Zhu 2022)": "PM6:L8-BO [1.44] (Zhu 2022)",
         "Cs₀.₁FA₀.₉PbI₃ on glass [1.55] (Khan 2024)": "Cs₀.₁FA₀.₉PbI₃ on glass [1.54] (Khan 2024)",
-        "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.64] (Tejada 2021)": "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2021)",
-        "RbCsMAFAPbBrI [1.61] (Tejada 2021)": "RbCsMAFAPbBrI [1.60] (Tejada 2021)",
+        "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.64] (Tejada 2021)": "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2022)",
+        "RbCsMAFAPbBrI [1.61] (Tejada 2021)": "RbCsMAFAPbBrI [1.60] (Tejada 2022)",
         "MAPb₀.₆Sn₀.₄I₃ [1.32] (Wang 2020)": "MAPb₀.₆Sn₀.₄I₃ [1.31] (Wang 2020)",
         "MAPb₀.₂Sn₀.₈I₃ [1.35] (Wang 2020)": "MAPb₀.₂Sn₀.₈I₃ [1.36] (Wang 2020)",
         "CsPbBr₃ [2.30] (Yan 2020)": "CsPbBr₃ [2.31] (Yan 2020)",
@@ -533,6 +537,21 @@ class MaterialDatabase:
         "Triple-cation perovskite [1.72] (Raja 2022)": "Triple-cation perovskite [1.71] (Raja 2022)",
         "Triple-cation perovskite [1.76] (Raja 2022)": "Triple-cation perovskite [1.75] (Raja 2022)",
         "Cs₀.₀₅FA₀.₇₉MA₀.₁₆Pb(I₀.₈₃Br₀.₁₇)₃ [1.65] (Pecoraro 2025)": "Cs₀.₀₅FA₀.₇₉MA₀.₁₆Pb(I₀.₈₃Br₀.₁₇)₃ [1.64] (Pecoraro 2025)",
+        # 2026-12-07: names take the year of the volume, as the references do.
+        "CsPbCl₃ [2.96] (Zhang 2023)": "CsPbCl₃ [2.96] (Zhang 2024)",
+        "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2021)": "Cs₀.₀₅(MA₀.₁₇FA₀.₈₃)₀.₉₅Pb(Br₀.₁₇I₀.₈₃)₃ [1.63] (Tejada 2022)",
+        "RbCsMAFAPbBrI [1.60] (Tejada 2021)": "RbCsMAFAPbBrI [1.60] (Tejada 2022)",
+        "RbCsFAPbI [1.54] (Tejada 2021)": "RbCsFAPbI [1.54] (Tejada 2022)",
+        "PTAA (Tejada 2021)": "PTAA (Tejada 2022)",
+        "PBDB-TF:ASe-5 [1.41] (Xiao 2023)": "PBDB-TF:ASe-5 [1.41] (Xiao 2024)",
+        "PBQx-TF:ASe-5 [1.40] (Xiao 2023)": "PBQx-TF:ASe-5 [1.40] (Xiao 2024)",
+        "PBDB-T/ITIC ordinary [1.63] (Li 2023)": "PBDB-T/ITIC ordinary [1.63] (Li 2024)",
+        "PBDB-T/IT-2F ordinary [1.56] (Li 2023)": "PBDB-T/IT-2F ordinary [1.56] (Li 2024)",
+        "PBDB-T/IT-4F ordinary [1.57] (Li 2023)": "PBDB-T/IT-4F ordinary [1.57] (Li 2024)",
+        "PBDB-TF/ITIC ordinary [1.62] (Li 2023)": "PBDB-TF/ITIC ordinary [1.62] (Li 2024)",
+        "PBDB-TF/IT-2F ordinary [1.58] (Li 2023)": "PBDB-TF/IT-2F ordinary [1.58] (Li 2024)",
+        "PBDB-TF/IT-4F ordinary [1.57] (Li 2023)": "PBDB-TF/IT-4F ordinary [1.57] (Li 2024)",
+        "D18:Y6 ordinary (Corna 2025)": "D18:Y6 ordinary (Corna 2026)",
     }
 
     def resolve(self, material: str) -> str:

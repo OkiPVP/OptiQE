@@ -86,7 +86,7 @@ ENTRIES = {
         method="bridge", res=0.016, fit_nm=60.0, trace="ito_manzoor_ITO_rear.csv",
         why="k ran inside the figure's four-pixel axis line (under 0.016), "
             "where the trace cannot tell the curve from the axis"),
-    "PBQx-TF:ASe-5 [1.40] (Xiao 2023)": dict(
+    "PBQx-TF:ASe-5 [1.40] (Xiao 2024)": dict(
         method="bridge", res=0.25 / 52.33, fit_nm=12.0, trace="xiao2023_PBQx-TF-ASe-5.csv",
         why="k ran under one pixel of the figure (0.0048) and was stored as zero"),
     "MoO₃ (Zhang 2024)": dict(
@@ -137,7 +137,7 @@ ENTRIES = {
         why="the figure draws this k no lower than 0.0008, and the dip to zero "
             "at 456 to 459 nm is where the grey line meets the Cu₂O curve"),
     "FA₀.₈₅Cs₀.₁₅PbBrI₂ [1.69] (Ndione 2016)": dict(method="interp", why="a single-point zero"),
-    "PBDB-TF/IT-2F ordinary [1.58] (Li 2023)": dict(method="interp", why="a two-point zero"),
+    "PBDB-TF/IT-2F ordinary [1.58] (Li 2024)": dict(method="interp", why="a two-point zero"),
 }
 
 
@@ -294,7 +294,7 @@ EARLIER = {
 
 
 def spans_for(e, log, lam):
-    """The (from, to) stretches this entry wrote, for the Modelled k sheet."""
+    """The (from, to) stretches this entry wrote, for the Modeled k sheet."""
     m = e["method"]
     if m == "bridge":
         return [(b["lo"], b["hi"]) for b in log]
@@ -306,7 +306,7 @@ def spans_for(e, log, lam):
 
 
 def write_modelled(wb, rows):
-    """Replace these materials' rows of the Modelled k sheet, creating it."""
+    """Replace these materials' rows of the Modeled k sheet, creating it."""
     if MODELLED_SHEET in wb.sheetnames:
         ws = wb[MODELLED_SHEET]
     else:

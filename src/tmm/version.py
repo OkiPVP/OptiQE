@@ -9,7 +9,7 @@ build produced it without anyone having to check a file date.
 APP_NAME = "OptiQE"
 APP_TAGLINE = "Optical and charge-collection analysis of thin-film solar cells"
 __version__ = "0.9"
-RELEASE_DATE = "2026-11-28"
+RELEASE_DATE = "2026-12-07"
 
 # The executable carries its own version in its name, and the name is derived
 # from it here rather than written twice.

@@ -49,7 +49,7 @@ def check(name, ok, detail=""):
 
 
 LAYERS = ["Glass [soda-lime, 10 ppm Fe] (Vogt 2016)", "ITO (Minenkov 2024)", "Meo2PACZ",
-          "FAPbI₃ [1.56] (Ndione 2016)", "PCBM (Gevaerts 2011)", "BCP (Liu 2005)",
+          "FAPbI₃ [1.50] (Ndione 2016)", "PCBM (Gevaerts 2011)", "BCP (Liu 2005)",
           "Ag (Ciesielski 2017)", "Air"]
 THICK = np.array([0., 130., 3., 600., 20., 5., 80., 0.])
 ACTIVE = 3
