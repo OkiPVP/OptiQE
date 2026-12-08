@@ -18,8 +18,17 @@ authors:
   - family-names: Taretto
     given-names: Kurt
     affiliation: "Universidad Nacional del Comahue"
+    orcid: "https://orcid.org/0000-0003-2318-823X"
 version: "0.9"
 date-released: "2026-12-07"
+doi: "10.5281/zenodo.24965588"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24965588"
+    description: "OptiQE 0.9 on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.24965587"
+    description: "All versions of OptiQE on Zenodo"
 keywords:
   - transfer matrix method
   - thin-film solar cells

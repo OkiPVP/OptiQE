@@ -34,7 +34,7 @@ of a bare film to its measured reflectance and transmittance with Drude and Tauc
 
 `data/nk_optical_constants.xlsx` holds 685 columns of *n* and *k* on a 210 to 2500 nm grid.
 The `Sources` sheet gives, for every column, its reference and DOI, how the numbers were
-obtained and checked, its Kramers-Kronig grade and its sub-gap grade; the `Modelled k`
+obtained and checked, its Kramers-Kronig grade and its sub-gap grade; the `Modeled k`
 sheet lists every stretch that was filled and how. The numbers come from the publications
 listed there; cite the original source of any dataset you use.
 
@@ -113,6 +113,9 @@ data/        optical constant workbook, solar spectra, logos
 also shown in the application. Changes per version: `CHANGELOG.md`.
 
 ## Citing
+
+Version 0.9 is archived on Zenodo, https://doi.org/10.5281/zenodo.24965588
+(all versions: https://doi.org/10.5281/zenodo.24965587).
 
 Please cite the software (see `CITATION.cff`) and, for any result obtained with
 *f*<sub>C</sub>(0), *f*<sub>C</sub>'(0), the Urbach extraction or the *f*<sub>C</sub>(*x*)
